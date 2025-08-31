@@ -1,0 +1,38 @@
+﻿@model List<Student>
+
+<div class="container">
+    <div class="row pt-4">
+        <div class="col-6">
+            <h1>Student List</h1>
+        </div>
+        <div class="col-6 text-end">
+            <a class="btn btn-primary" asp-action="Create"><i class="bi bi-plus-circle"></i> Create</a>
+        </div>
+        <table class="table table-bordered table-striped">
+            <thead class="bg-dark text-white">
+                <tr>
+                    <th>Name</th>
+                    <th>Total Marks</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td>@item.TotalMarks</td>
+                            <td>
+                                <div class="m-70 btn-group" role="group">
+                                    <a asp-route-id="@item.StudentID" asp-controller="Student" asp-action="Edit" class="btn btn-primary mx-2"><i class="bi bi-pencil"> Edit</i></a>
+                                    <a asp-route-id="@item.StudentID" asp-controller="Student" asp-action="Delete" class="btn btn-danger"><i class="bi bi-trash"> Delete</i></a>
+                                </div>
+                            </td>
+                        </tr>    
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

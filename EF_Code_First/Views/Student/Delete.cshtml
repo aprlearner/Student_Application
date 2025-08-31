@@ -1,0 +1,21 @@
+﻿@model Student
+
+<form method="post">
+    <input asp-for="StudentID" hidden/>
+    <div class="border p-4 mt-4">
+        <div class="row pb-2">
+            <h2 class="text-primary">Delete Student</h2>
+            <hr/>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Name"></label>
+            <input disabled asp-for="Name" class="form-control"/>
+        </div>
+        <div class="mb-3">
+            <label asp-for="TotalMarks"></label>
+            <input disabled asp-for="TotalMarks" class="form-control" />
+        </div>
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <button type="submit" class="btn btn-primary" asp-action="Index">Back</button>
+    </div>
+</form>
